@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Namalimwe Living Waters Church - Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #f0f0f0;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #2c5364;
+            outline: none;
+            box-shadow: 0 0 5px rgba(44, 83, 100, 0.5);
+        }
+
+        .tithe-section {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f7f9fc;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .tithe-section h3 {
+            margin-bottom: 10px;
+            color: #2c5364;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .add-btn {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background-color: #138496;
+        }
+
+        .submit-btn {
+            background-color: #28a745;
+            color: white;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Namalimwe Living Waters Church</h1>
+<h2>Membership ID Registration</h2>
+
+<div class="container">
+    <form>
+
+        <label>Full Name</label>
+        <input type="text" name="fullname" required>
+
+        <label>Date of Birth</label>
+        <input type="date" name="dob" required>
+
+        <label>Home Village</label>
+        <input type="text" name="village" required>
+
+        <label>Nationality</label>
+        <input type="text" name="nationality" required>
+
+        <label>Marital Status</label>
+        <select name="status" required>
+            <option value="">Select Marital Status</option>
+            <option>Single</option>
+            <option>Married</option>
+            <option>Widow</option>
+        </select>
+
+        <label>Occupation</label>
+        <input type="text" name="occupation">
+
+        <label>Homecell</label>
+        <select name="homecell" required>
+            <option value="">Select Homecell</option>
+            <option>Bethel</option>
+            <option>Nazareth</option>
+            <option>Bethlehem</option>
+            <option>Jerusalem</option>
+        </select>
+
+        <label>Number of Children</label>
+        <select name="children">
+            <option value="">Select Number</option>
+            <option>One</option>
+            <option>Two</option>
+            <option>Three</option>
+            <option>Four</option>
+            <option>Five</option>
+            <option>Six</option>
+            <option>Seven</option>
+            <option>Eight</option>
+        </select>
+
+        <label>Church Position</label>
+        <select name="position" required>
+            <option value="">Select Position</option>
+            <option>Elder</option>
+            <option>Deacon</option>
+            <option>Deaconess</option>
+            <option>Pastor</option>
+            <option>Reverend</option>
+            <option>Bishop</option>
+            <option>Member</option>
+        </select>
+
+        <label>Church Attendance</label>
+        <select name="attendance" required>
+            <option value="">Select Attendance</option>
+            <option>Every Sunday</option>
+            <option>Three times a month</option>
+            <option>Twice a month</option>
+            <option>Once a month</option>
+            <option>Non-attended</option>
+        </select>
+
+        <div class="tithe-section">
+            <h3>Tithe Records</h3>
+
+            <div id="tithe-container">
+                <div class="tithe-entry">
+                    <label>Month</label>
+                    <input type="month" name="tithe_month[]">
+
+                    <label>Receipt Number</label>
+                    <input type="text" name="receipt_number[]">
+                </div>
+            </div>
+
+            <button type="button" class="add-btn" onclick="addTithe()">
+                Add Another Tithe Record
+            </button>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Register
+        </button>
+
+    </form>
+</div>
+
+<script>
+function addTithe() {
+    const container = document.getElementById("tithe-container");
+
+    const div = document.createElement("div");
+    div.classList.add("tithe-entry");
+
+    div.innerHTML = `
+        <label>Month</label>
+        <input type="month" name="tithe_month[]">
+
+        <label>Receipt Number</label>
+        <input type="text" name="receipt_number[]">
+    `;
+
+    container.appendChild(div);
+}
+</script>
+
+</body>
+</html>

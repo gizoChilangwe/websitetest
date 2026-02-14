@@ -1,0 +1,18 @@
+<script>
+    function addTithe() {
+        const container = document.getElementById("tithe-container");
+
+        const div = document.createElement("div");
+        div.classList.add("tithe-entry");
+
+        div.innerHTML = `
+            <label>Month</label>
+            <input type="month" name="tithe_month[]">
+
+            <label>Receipt Number</label>
+            <input type="text" name="receipt_number[]">
+        `;
+
+        container.appendChild(div);
+    }
+</script>
